@@ -1,0 +1,79 @@
+:root {
+  --deck-bg-start: #0f172a;
+  --deck-bg-end: #1d4ed8;
+  --deck-glow: rgba(96, 165, 250, 0.28);
+  --deck-text: #eff6ff;
+  --deck-muted: #bfdbfe;
+  --deck-accent: #fbbf24;
+}
+
+html,
+body,
+#app {
+  background: var(--deck-bg-start);
+}
+
+.slidev-layout {
+  background:
+    radial-gradient(circle at top right, var(--deck-glow), transparent 32%),
+    linear-gradient(135deg, var(--deck-bg-start), var(--deck-bg-end));
+  color: var(--deck-text);
+  transition:
+    background 900ms ease,
+    color 900ms ease;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3,
+.slidev-layout h4,
+.slidev-layout h5,
+.slidev-layout h6,
+.slidev-layout p,
+.slidev-layout li,
+.slidev-layout strong,
+.slidev-layout small,
+.slidev-layout td,
+.slidev-layout th {
+  color: inherit;
+}
+
+.slidev-layout :not(pre) > code {
+  color: var(--deck-accent);
+}
+
+.slidev-layout a {
+  color: var(--deck-accent);
+}
+
+.slidev-layout blockquote {
+  border-left-color: var(--deck-accent);
+}
+
+.slidev-layout .text-muted {
+  color: var(--deck-muted);
+}
+
+.pdf-export-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--deck-accent) 60%, white 40%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--deck-bg-start) 72%, black 28%);
+  color: var(--deck-accent);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 18px 50px -24px var(--deck-glow);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.pdf-export-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 24px 56px -24px var(--deck-glow);
+}
